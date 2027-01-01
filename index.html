@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08070d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>VIBE MAKER — Feel it. Find it.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#08070d;--white:#f8f5ff;--muted:#a9a2b5;--purple:#b78aff;--pink:#ff79c8;--line:#ffffff19;--glass:#17131fbd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 75% 8%,#6d2b7950,transparent 34%),radial-gradient(ellipse at 8% 45%,#392b7950,transparent 32%),radial-gradient(ellipse at 50% 100%,#4a205b35,transparent 45%),#08070d}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+button,select{font:inherit}main{width:min(100%,590px);margin:auto;padding:20px 18px 115px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font:700 19px 'Space Grotesk';letter-spacing:-.6px}.mark{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#e1b7ff,#9250f3 58%,#ed72c4);color:#160d21;font-size:22px;box-shadow:0 0 30px #b875ff55}.brand span{color:#c28aff}.profile{height:37px;width:37px;border:1px solid #ffffff30;background:#ffffff0b;border-radius:50%;display:grid;place-items:center;color:#e6d6ff}
+.hero{padding:34px 0 18px;position:relative}.kicker{font-size:9px;letter-spacing:2.4px;color:#d5b1ff;font-weight:800}.hero h1{font:700 clamp(43px,11vw,66px)/.93 'Space Grotesk';letter-spacing:-3.4px;margin:15px 0 14px}.hero h1 span{background:linear-gradient(100deg,#e1baff,#ae83ff 45%,#ff8acb);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:13px;color:#b8b0c4;line-height:1.55;max-width:330px;margin:0}.orb-scene{position:absolute;width:210px;height:210px;right:-17px;top:12px;z-index:-1;pointer-events:none;perspective:500px}.orb{position:absolute;width:116px;height:116px;left:47px;top:45px;border-radius:50%;opacity:.96;overflow:hidden;background:radial-gradient(circle at 31% 24%,#fff0ff 0%,#e4b5ff 7%,#bd78ff 23%,#783db5 49%,#241331 76%);box-shadow:0 0 28px #bd78ff88,0 0 75px #a64cff55,inset -19px -23px 32px #08070dcc;animation:orbFloat 6s ease-in-out infinite,orbBreathe 4.8s ease-in-out infinite}.orb-core{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(ellipse at 35% 25%,#ffffff55,transparent 35%),linear-gradient(145deg,#ffffff18,transparent 58%);mix-blend-mode:screen}.orb-glint{position:absolute;width:28px;height:12px;left:22px;top:17px;border-radius:50%;background:#fff9ff;filter:blur(5px);opacity:.8;transform:rotate(-28deg)}.wave-ring{position:absolute;left:15px;top:80px;width:180px;height:55px;border:1.5px solid #d5a6ff88;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 14px #b875ff35;animation:waveOrbit 5.8s linear infinite}.ring-two{left:2px;top:86px;width:205px;height:70px;border-color:#ff8ed866;transform:rotate(22deg);animation-duration:7.5s;animation-direction:reverse}.ring-three{left:33px;top:70px;width:145px;height:92px;border-color:#a8eaff55;transform:rotate(68deg);animation-duration:9s}.wave-trail{position:absolute;width:170px;height:36px;left:19px;top:91px;border-top:2px solid #d6a7ff88;border-radius:50%;filter:drop-shadow(0 0 7px #bd78ff);transform:rotate(12deg);animation:trailFlow 3.8s ease-in-out infinite}.trail-two{top:105px;left:14px;border-color:#ff8ed877;transform:rotate(-25deg);animation-delay:-1.9s;animation-duration:4.7s}
+.upload{position:relative;display:block;margin-top:20px;height:260px;border-radius:27px;overflow:hidden;cursor:pointer;border:1px solid #ffffff27;background:linear-gradient(130deg,#271a3c,#17101f 55%,#35203e);box-shadow:0 22px 65px #0009}
+.uploadbg{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 35%,#a15bc255,transparent 35%),radial-gradient(ellipse at 25% 90%,#6948a055,transparent 40%),linear-gradient(115deg,#17101f,#2a1a36 52%,#120f19)}
+.uploadbg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08070de8 0%,transparent 70%),linear-gradient(90deg,#08070d55,transparent)}
+.upload img{display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.uploadtop{position:absolute;z-index:2;top:17px;left:17px;right:17px;display:flex;justify-content:space-between;align-items:center}.ai-pill{border:1px solid #ffffff35;background:#100b1d99;backdrop-filter:blur(12px);padding:8px 11px;border-radius:99px;font-size:9px;letter-spacing:1.2px;font-weight:800}.corner{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffffff15;border:1px solid #ffffff25;font-size:20px}
+.uploadcontent{position:absolute;z-index:2;bottom:20px;left:20px;right:20px}.uploadcontent h2{font:600 27px/1.04 'Space Grotesk';letter-spacing:-1px;margin:0 0 7px}.uploadcontent p{font-size:11px;color:#d1c5dc;margin:0 0 14px}.uploadcta{display:inline-flex;align-items:center;gap:8px;background:#f6edff;color:#21132f;padding:10px 14px;border-radius:11px;font-size:11px;font-weight:800}
+.stephead{display:flex;align-items:center;justify-content:space-between;margin:25px 1px 11px}.stephead b{font-size:10px;letter-spacing:1.5px}.stephead span{font:600 10px 'Space Grotesk';color:#8c8199}
+.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode{position:relative;text-align:left;padding:14px;border-radius:17px;border:1px solid var(--line);background:#ffffff08;color:#eee8f6;cursor:pointer;min-height:94px;overflow:hidden}.mode.active{border-color:#bd91ff;background:linear-gradient(135deg,#58357b88,#2b1b3e99);box-shadow:inset 0 0 0 1px #bd91ff22,0 8px 28px #9c5bff18}.mode .symbol{font-size:18px;color:#d9baff}.mode strong{display:block;font-size:12px;margin-top:7px}.mode small{display:block;color:#aaa0b7;font-size:9px;margin-top:4px}
+.moodarea{margin-top:18px}.moods{display:flex;gap:7px;overflow:auto;padding:1px 1px 6px;scrollbar-width:none}.moods::-webkit-scrollbar{display:none}.chip{white-space:nowrap;padding:9px 12px;border-radius:99px;background:#ffffff08;color:#d1c9da;border:1px solid #ffffff15;font-size:10px;cursor:pointer}.chip.active{background:#d8ff85;border-color:#d8ff85;color:#171b12;font-weight:800}
+.selectwrap{position:relative}.selectwrap select{width:100%;appearance:none;padding:14px 42px 14px 14px;border:1px solid #ffffff1c;border-radius:14px;color:#f7f1ff;background:#17131f;outline:none;font-size:12px}.selectwrap:after{content:'⌄';position:absolute;right:15px;top:8px;color:#d3b6ff;font-size:22px;pointer-events:none}
+.go{margin-top:19px;width:100%;border:0;border-radius:15px;padding:16px;color:#1a1024;font-size:12px;font-weight:900;letter-spacing:.3px;background:linear-gradient(100deg,#e3c0ff,#b58aff 45%,#ff91cf);box-shadow:0 10px 35px #ad69ff40;cursor:pointer}.go:active{transform:scale(.99)}
+.results{margin-top:27px}.resulthead{padding:17px 17px 16px;border-radius:19px;background:linear-gradient(120deg,#2b1b40,#171321 80%);border:1px solid #bd91ff33;position:relative;overflow:hidden}.resulthead:after{content:"♫";position:absolute;right:14px;top:0;font:100px 'Space Grotesk';color:#ffffff0b}.resulthead small{color:#d9ff91;letter-spacing:1.5px;font-weight:800;font-size:9px}.resulthead h2{font:600 24px 'Space Grotesk';letter-spacing:-1px;margin:7px 0 4px}.resulthead p{font-size:10px;color:#bcb2c8;margin:0}
+.song{display:flex;align-items:center;gap:11px;padding:12px;margin-top:9px;border-radius:16px;background:linear-gradient(110deg,#ffffff0c,#ffffff05);border:1px solid #ffffff10}.art{height:48px;width:48px;flex:none;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#7650a2,#241a35);font-size:21px}.song:nth-child(2) .art{background:linear-gradient(145deg,#a94f86,#38203d)}.song:nth-child(3) .art{background:linear-gradient(145deg,#527b84,#202a3a)}.info{min-width:0;flex:1}.info b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info small{display:block;color:#aaa1b4;font-size:9px;margin-top:4px}.why{color:#d8ff91;font-size:9px;margin-top:5px}.num{font:700 11px 'Space Grotesk';color:#887c96}
+.fine{font-size:9px;color:#837a90;line-height:1.5;margin-top:12px}.bottom{position:fixed;bottom:0;left:0;right:0;z-index:8;display:flex;justify-content:space-around;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#0c0a12eF;border-top:1px solid #ffffff14;backdrop-filter:blur(20px)}.nav{min-width:55px;text-align:center;color:#7e7689;font-size:8px;letter-spacing:.5px}.nav i{display:block;font-style:normal;font-size:18px;margin-bottom:3px}.nav.active{color:#d8baff}.hidden{display:none}
+
+/* Vibe Maker motion system */
+
+@keyframes orbFloat{0%,100%{transform:translate3d(0,0,0) rotate(-5deg)}50%{transform:translate3d(0,-10px,0) rotate(7deg)}}
+@keyframes orbBreathe{0%,100%{filter:saturate(1) brightness(1)}50%{filter:saturate(1.25) brightness(1.14)}}
+@keyframes waveOrbit{0%{transform:rotate(-18deg) scaleX(.88) scaleY(.9)}50%{transform:rotate(162deg) scaleX(1.08) scaleY(1.13)}100%{transform:rotate(342deg) scaleX(.88) scaleY(.9)}}
+@keyframes trailFlow{0%,100%{transform:translateX(-5px) rotate(12deg) scaleX(.88);opacity:.35}50%{transform:translateX(7px) rotate(-5deg) scaleX(1.08);opacity:.9}}
+
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes drift{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(-9px,13px,0) rotate(5deg)}}
+@keyframes halo{0%,100%{box-shadow:0 0 28px #b875ff45, inset -18px -20px 35px #08070d99}50%{box-shadow:0 0 58px #d17bff88, inset -18px -20px 35px #08070d99}}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes pulseRing{0%{transform:scale(.92);opacity:.65}100%{transform:scale(1.16);opacity:0}}
+@keyframes scan{0%{transform:translateY(-120%);opacity:0}15%{opacity:.9}85%{opacity:.9}100%{transform:translateY(260px);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes beat{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+@keyframes pop{0%{opacity:0;transform:translateY(12px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.top{animation:riseIn .65s cubic-bezier(.2,.8,.2,1) both}
+.hero{animation:riseIn .8s .08s cubic-bezier(.2,.8,.2,1) both}
+.orb-scene{animation:drift 8s ease-in-out infinite}.orb{animation:orbFloat 6s ease-in-out infinite,orbBreathe 4.8s ease-in-out infinite}
+.upload{animation:riseIn .85s .18s cubic-bezier(.2,.8,.2,1) both;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.upload:active{transform:scale(.985)}
+.upload:hover{border-color:#d7b2ff88;box-shadow:0 24px 70px #9b59ff25}
+.upload:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff0b 48%,transparent 75%);background-size:220% 100%;animation:shimmer 7s linear infinite}
+.upload:has(img[style*="display: block"]):after{display:none}
+.uploadcontent{animation:riseIn .7s .32s both}
+.ai-pill{position:relative;overflow:hidden}
+.ai-pill:after{content:"";position:absolute;inset:-30% auto -30% -45%;width:30%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:shimmer 3.6s ease-in-out infinite}
+.mode{transition:transform .22s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease}
+.mode:hover{transform:translateY(-3px);border-color:#b88aff88}
+.mode.active{animation:pop .28s ease both}
+.chip{transition:transform .2s ease,background .2s ease,color .2s ease}
+.chip:hover{transform:translateY(-2px)}
+.chip.active{animation:pop .22s ease both}
+.go{position:relative;overflow:hidden;transition:transform .2s ease,filter .25s ease,box-shadow .25s ease}
+.go:before{content:"";position:absolute;top:-80%;left:-35%;width:24%;height:260%;background:#ffffff55;transform:rotate(22deg);transition:left .55s ease}
+.go:hover{filter:brightness(1.12);box-shadow:0 13px 42px #ad69ff66;transform:translateY(-2px)}
+.go:hover:before{left:120%}
+.go:active{transform:scale(.98)}
+.stephead{animation:riseIn .55s ease both}
+.results{animation:riseIn .55s cubic-bezier(.2,.8,.2,1) both}
+.resulthead{animation:pop .5s ease both}
+.song{animation:pop .45s ease both;transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.song:nth-child(1){animation-delay:.07s}.song:nth-child(2){animation-delay:.15s}.song:nth-child(3){animation-delay:.23s}
+.song:hover{transform:translateX(4px);border-color:#bd91ff55;background:#ffffff10}
+.art{position:relative;overflow:hidden}
+.art:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff22,transparent 55%);pointer-events:none}
+.mark{animation:halo 4s ease-in-out infinite}
+.profile{transition:transform .25s ease,background .25s ease}.profile:hover{transform:rotate(12deg) scale(1.07);background:#ffffff18}
+.nav{transition:color .2s ease,transform .2s ease}.nav:active{transform:scale(.9)}
+/* A moving scan line appears briefly while the demo is preparing its sample results. */
+.upload.scanning:before{content:"";position:absolute;z-index:3;left:0;right:0;height:3px;top:0;background:linear-gradient(90deg,transparent,#e6caff,#ff91cf,transparent);box-shadow:0 0 20px #d79aff;animation:scan 1.25s ease-in-out}
+.upload.scanning{border-color:#d4aaff;box-shadow:0 0 0 1px #b78aff33,0 0 38px #a76aff44}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Instagram-inspired song discovery banners */
+.banner-wrap{margin:22px 0 18px;position:relative}
+.banner-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.banner-top b{font:700 12px 'Space Grotesk';letter-spacing:.04em}
+.banner-top span{font-size:9px;color:#a99db7}
+.banner-viewport{overflow:hidden;border-radius:22px;position:relative}
+.banner-track{display:flex;gap:12px;transition:transform .65s cubic-bezier(.2,.75,.2,1);will-change:transform}
+.music-banner{height:208px;min-width:100%;position:relative;overflow:hidden;border-radius:22px;padding:17px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #ffffff20;isolation:isolate}
+.music-banner:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--banner-bg)}
+.music-banner:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-35px;top:-35px;background:radial-gradient(circle at 35% 35%,#ffffff77,#ffffff08 48%,transparent 70%);filter:blur(2px);z-index:-1}
+.banner-glow{position:absolute;width:155px;height:155px;border:1px solid #ffffff35;border-radius:50%;right:13px;top:18px;box-shadow:0 0 35px #ffffff18,inset 0 0 30px #ffffff16}
+.banner-glow:before,.banner-glow:after{content:"";position:absolute;border:1px solid #ffffff35;border-radius:50%;inset:13px}
+.banner-glow:after{inset:29px}
+.banner-label{font-size:9px;letter-spacing:.16em;font-weight:700;color:#ffffffc9}
+.banner-title{font:700 clamp(22px,7vw,31px)/1.02 'Space Grotesk';max-width:78%;letter-spacing:-.04em;text-shadow:0 3px 18px #0005}
+.banner-meta{font-size:10px;color:#ffffffd9;margin-top:6px}
+.banner-bottom{display:flex;align-items:end;justify-content:space-between;position:relative;z-index:2}
+.banner-play{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffffffdf;color:#20152a;font-size:16px;box-shadow:0 4px 18px #0003}
+.banner-index{font:600 10px 'Space Grotesk';color:#ffffffc9}
+.banner-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.banner-dot{width:5px;height:5px;border-radius:9px;background:#ffffff35;transition:all .3s}
+.banner-dot.active{width:17px;background:#e7caff}
+.banner-hint{font-size:9px;color:#93879f;text-align:center;margin-top:7px}
+@media(min-width:520px){.music-banner{min-width:calc(50% - 6px)}}
+
+
+.install-app{position:fixed;right:16px;bottom:86px;z-index:20;border:1px solid #d5a6ff66;background:linear-gradient(135deg,#322044ed,#171020ed);color:#f8f5ff;padding:11px 14px;border-radius:999px;font-weight:800;font-size:11px;letter-spacing:.3px;box-shadow:0 8px 28px #0008;backdrop-filter:blur(14px);display:none}
+.install-app.show{display:block}
+.install-note{position:fixed;left:16px;right:16px;bottom:142px;z-index:21;background:#21172b;border:1px solid #bd91ff66;border-radius:16px;padding:14px 16px;color:#f8f5ff;font-size:12px;line-height:1.5;box-shadow:0 12px 40px #0009;display:none}
+.install-note.show{display:block}
+</style></head>
+<body>
+<main>
+<header class="top"><div class="brand"><div class="mark">♫</div>vibe maker<span>.</span></div><div class="profile">✦</div></header>
+<section class="hero"><div class="kicker">TURN YOUR CAMERA ROLL INTO A SOUNDTRACK</div><div class="orb-scene" aria-hidden="true"><div class="wave-ring ring-one"></div><div class="wave-ring ring-two"></div><div class="wave-ring ring-three"></div><div class="orb"><div class="orb-core"></div><div class="orb-glint"></div></div><div class="wave-trail trail-one"></div><div class="wave-trail trail-two"></div></div><h1>Some moments<br>need a <span>sound.</span></h1><p>One photo. A thousand feelings. Find the three tracks that feel like your moment.</p></section>
+<label class="upload" id="upload" for="photo"><div class="uploadbg"></div><img id="preview" alt="Selected photo"><div class="uploadtop"><div class="ai-pill">✦ &nbsp;VIBE RECOGNITION STUDIO</div><div class="corner">↗</div></div><div class="uploadcontent" id="uploadcontent"><h2>Let the photo<br>set the mood.</h2><p>Portraits · late-night streets · golden hours · everything.</p><span class="uploadcta">＋ &nbsp; Add your photo</span></div></label>
+<input id="photo" type="file" accept="image/*" class="hidden">
+<div class="stephead"><b>CHOOSE YOUR EXPERIENCE</b><span>01 — MODE</span></div>
+<div class="modegrid"><button class="mode active" id="auto"><span class="symbol">✧</span><strong>Read the room</strong><small>Let AI interpret your photo</small></button><button class="mode" id="manual"><span class="symbol">◈</span><strong>Set my own vibe</strong><small>You choose the feeling</small></button></div>
+<div class="moodarea hidden" id="manualArea"><div class="stephead"><b>WHAT'S THE ENERGY?</b><span>02 — MOOD</span></div><div class="moods" id="moods"></div></div>
+<div class="stephead"><b>CHOOSE YOUR SOUND</b><span>03 — LANGUAGE</span></div>
+<div class="selectwrap"><select id="language"><option>All languages</option><option>Hindi</option><option>English</option><option>Korean</option><option>Marathi</option><option>Instrumental</option></select></div>
+<button class="go" id="find">FIND THE SOUNDTRACK &nbsp; ↗</button>
+<section class="results hidden" id="results"><div class="resulthead"><small>✦ &nbsp;YOUR MOMENT, SCORED</small><h2>Here's your soundtrack.</h2><p>Three tracks picked for the feeling.</p></div><div class="banner-wrap"><div class="banner-top"><b>✦ THE VIBE ON REPEAT</b><span>SWIPE TO EXPLORE</span></div><div class="banner-viewport"><div class="banner-track" id="bannerTrack"></div></div><div class="banner-dots" id="bannerDots"></div><div class="banner-hint">A little music moodboard for your moment</div></div><div id="songList"></div><div class="fine" id="explain"></div></section>
+<div class="fine" style="text-align:center;margin-top:28px;letter-spacing:1.4px">MADE FOR THE FEELING BEHIND THE FRAME.</div>
+</main>
+<nav class="bottom"><div class="nav active"><i>⌂</i>HOME</div><div class="nav"><i>⌕</i>EXPLORE</div><div class="nav"><i>♡</i>SAVED</div><div class="nav"><i>◉</i>YOU</div></nav>
+<script>
+const songs=[
+['Kun Faya Kun','A. R. Rahman, Javed Ali, Mohit Chauhan','Hindi','Peaceful','Calm and reflective'],
+['Iktara','Amit Trivedi, Kavita Seth','Hindi','Dreamy','Soft, floating atmosphere'],
+['Kho Gaye Hum Kahan','Jasleen Royal, Prateek Kuhad','Hindi','Nostalgic','Gentle nostalgia'],
+['The Night We Met','Lord Huron','English','Sad','Melancholic atmosphere'],
+['golden hour','JVKE','English','Romantic','Warm cinematic feeling'],
+['Another Love','Tom Odell','English','Sad','Emotional intensity'],
+['Love Lee','AKMU','Korean','Happy','Bright and playful'],
+['Through the Night','IU','Korean','Peaceful','Quiet and intimate'],
+['Ditto','NewJeans','Korean','Nostalgic','Dreamy nostalgia'],
+['Mann Udhan Varyache','Shankar Mahadevan','Marathi','Peaceful','Open-air, gentle feeling'],
+['Yad Lagla','Ajay-Atul','Marathi','Romantic','Emotional romance'],
+['Zingaat','Ajay-Atul','Marathi','Energetic','High-energy celebration'],
+['Until I Found You','Stephen Sanchez','English','Romantic','Vintage romance'],
+['A Sky Full of Stars','Coldplay','English','Energetic','Big uplifting energy'],
+['Experience','Ludovico Einaudi','Instrumental','Cinematic','Emotional cinematic score']];
+const moodNames=['Romantic','Sad','Peaceful','Mysterious','Cinematic','Nostalgic','Energetic','Dreamy','Happy'];let mode='Automatic',mood='Dreamy',photoReady=false;const el=id=>document.getElementById(id);
+el('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;el('preview').src=URL.createObjectURL(f);el('preview').style.display='block';el('uploadcontent').style.display='none';photoReady=true;el('results').classList.add('hidden')};
+function setMode(m){mode=m;el('auto').classList.toggle('active',m==='Automatic');el('manual').classList.toggle('active',m==='Manual');el('manualArea').classList.toggle('hidden',m!=='Manual')}
+el('auto').onclick=()=>setMode('Automatic');el('manual').onclick=()=>setMode('Manual');
+el('moods').innerHTML=moodNames.map(m=>`<button class="chip ${m===mood?'active':''}" data-mood="${m}">${m}</button>`).join('');
+el('moods').onclick=e=>{const m=e.target.dataset.mood;if(!m)return;mood=m;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.mood===m));el('results').classList.add('hidden')};
+el('find').onclick=()=>{if(!photoReady){alert('Add a photo first ✨');return}const btn=el('find');const wanted=mode==='Automatic'?'Dreamy':mood,lang=el('language').value;btn.disabled=true;btn.textContent='✦ FINDING YOUR FREQUENCY...';el('upload').classList.add('scanning');setTimeout(()=>{let matches=songs.filter(s=>s[3]===wanted&&(lang==='All languages'||s[2]===lang));for(const s of songs){if(matches.length===3)break;if(!matches.includes(s)&&(lang==='All languages'||s[2]===lang))matches.push(s)}const chosen=matches.slice(0,3);
+const palettes=[['#5b2e77,#d56b9b,#251b46'],['#164d5a,#6c9b9a,#20253e'],['#8b4b39,#d99a70,#34213f'],['#45418b,#a76fc1,#252044'],['#345d48,#9cba84,#1f3540']];
+const bannerTrack=el('bannerTrack'),dots=el('bannerDots');
+bannerTrack.innerHTML=chosen.map((s,i)=>`<article class="music-banner" style="--banner-bg:linear-gradient(135deg,${palettes[i%palettes.length].join(',')})"><div class="banner-glow"></div><div class="banner-label">VIBE MAKER  ·  YOUR SOUNDTRACK</div><div><div class="banner-title">${s[0]}</div><div class="banner-meta">${s[1]}  ·  ${s[2]}</div></div><div class="banner-bottom"><div class="banner-label">MADE FOR THIS MOMENT</div><div class="banner-play">♫</div><div class="banner-index">0${i+1} / 0${chosen.length}</div></div></article>`).join('');
+dots.innerHTML=chosen.map((_,i)=>`<span class="banner-dot ${i===0?'active':''}"></span>`).join('');
+let slide=0;clearInterval(window.vibeSlideTimer);const showSlide=(n)=>{slide=n;bannerTrack.style.transform=`translateX(calc(-${slide} * (100% + 12px)))`;[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===slide));};
+if(chosen.length>1){window.vibeSlideTimer=setInterval(()=>showSlide((slide+1)%chosen.length),3200);let startX=0;bannerTrack.ontouchstart=e=>{startX=e.touches[0].clientX};bannerTrack.ontouchend=e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>35)showSlide((slide+(dx<0?1:chosen.length-1))%chosen.length);};}
+el('songList').innerHTML=chosen.map((s,i)=>`<div class="song"><div class="art">♫</div><div class="info"><b>${s[0]}</b><small>${s[1]} · ${s[2]}</small><div class="why">✦ ${s[4]}</div></div><div class="num">0${i+1}</div></div>`).join('');el('explain').textContent=mode==='Automatic'?'Prototype limitation: automatic mode currently uses a demo mood (Dreamy), not real AI photo analysis.':'Prototype limitation: manual mode uses your selected mood. Real AI analysis and live music links are not connected yet.';el('results').classList.remove('hidden');el('upload').classList.remove('scanning');btn.disabled=false;btn.textContent='FIND THE SOUNDTRACK  ↗';el('results').scrollIntoView({behavior:'smooth',block:'start'});},950)};
+</script><button class="install-app" id="installApp">＋ Install Vibe Maker</button>
+<div class="install-note" id="installNote">To install: open this site in Chrome, tap <b>⋮</b>, then choose <b>Install app</b> or <b>Add to Home screen</b>.</div>
+<script>
+let installPrompt=null;
+const installBtn=document.getElementById('installApp');
+const installNote=document.getElementById('installNote');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.classList.add('show')});
+installBtn.addEventListener('click',async()=>{
+ if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.classList.remove('show')}
+ else {installNote.classList.toggle('show');setTimeout(()=>installNote.classList.remove('show'),7000)}
+});
+window.addEventListener('appinstalled',()=>{installBtn.classList.remove('show');installNote.classList.remove('show')});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
