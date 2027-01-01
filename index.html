@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08070d">
+<meta name="theme-color" content="#080511">
+<meta name="description" content="Vibe Maker — turn your photos into a soundtrack.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -117,8 +118,27 @@ button,select{font:inherit}main{width:min(100%,590px);margin:auto;padding:20px 1
 .install-app.show{display:block}
 .install-note{position:fixed;left:16px;right:16px;bottom:142px;z-index:21;background:#21172b;border:1px solid #bd91ff66;border-radius:16px;padding:14px 16px;color:#f8f5ff;font-size:12px;line-height:1.5;box-shadow:0 12px 40px #0009;display:none}
 .install-note.show{display:block}
+
+/* Branded launch screen shown immediately after the Android/PWA system splash */
+#launchScreen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:radial-gradient(ellipse at 50% 42%,#32114c 0%,#12091f 42%,#05040a 100%);transition:opacity .55s ease,visibility .55s ease}
+#launchScreen.done{opacity:0;visibility:hidden;pointer-events:none}
+.launch-logo{width:148px;height:148px;object-fit:cover;border-radius:34px;box-shadow:0 0 55px #b64cff55,0 0 110px #ff3fa522;animation:launchPulse 1.7s ease-in-out infinite}
+.launch-name{font:700 27px 'Space Grotesk';letter-spacing:-1.2px;color:#fff}
+.launch-name span{background:linear-gradient(90deg,#a98aff,#ff75cb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.launch-tag{font-size:9px;letter-spacing:3px;color:#bca9d1;font-weight:700}
+.launch-line{width:94px;height:2px;border-radius:5px;background:#ffffff20;overflow:hidden;margin-top:8px}
+.launch-line:after{content:"";display:block;width:45%;height:100%;background:linear-gradient(90deg,#a78bfa,#ff72c6);border-radius:5px;animation:launchLoad 1.35s ease-in-out infinite}
+@keyframes launchPulse{0%,100%{transform:scale(.97);filter:brightness(.92)}50%{transform:scale(1.035);filter:brightness(1.16)}}
+@keyframes launchLoad{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
+@media(prefers-reduced-motion:reduce){.launch-logo,.launch-line:after{animation:none}}
 </style></head>
 <body>
+<div id="launchScreen" aria-label="Vibe Maker is starting">
+  <img class="launch-logo" src="icons/icon-512.png" alt="Vibe Maker logo">
+  <div class="launch-name">vibe maker<span>.</span></div>
+  <div class="launch-tag">FEEL IT. FIND IT.</div>
+  <div class="launch-line"></div>
+</div>
 <main>
 <header class="top"><div class="brand"><div class="mark">♫</div>vibe maker<span>.</span></div><div class="profile">✦</div></header>
 <section class="hero"><div class="kicker">TURN YOUR CAMERA ROLL INTO A SOUNDTRACK</div><div class="orb-scene" aria-hidden="true"><div class="wave-ring ring-one"></div><div class="wave-ring ring-two"></div><div class="wave-ring ring-three"></div><div class="orb"><div class="orb-core"></div><div class="orb-glint"></div></div><div class="wave-trail trail-one"></div><div class="wave-trail trail-two"></div></div><h1>Some moments<br>need a <span>sound.</span></h1><p>One photo. A thousand feelings. Find the three tracks that feel like your moment.</p></section>
@@ -168,6 +188,8 @@ el('songList').innerHTML=chosen.map((s,i)=>`<div class="song"><div class="art">�
 </script><button class="install-app" id="installApp">＋ Install Vibe Maker</button>
 <div class="install-note" id="installNote">To install: open this site in Chrome, tap <b>⋮</b>, then choose <b>Install app</b> or <b>Add to Home screen</b>.</div>
 <script>
+// Hide the branded launch screen after the first frame and a short logo moment.
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('launchScreen')?.classList.add('done'),1700));
 let installPrompt=null;
 const installBtn=document.getElementById('installApp');
 const installNote=document.getElementById('installNote');
